@@ -3,20 +3,53 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>gifting tree!</title>
+        <title>ornament tree!</title>
         <link rel="stylesheet" href="main.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Isometra&display=swap" rel="stylesheet">
     </head>
-    <body>
-        <h1>Send me messages!</h1>
-        <p id="count">0 messages!</p>
-        <p id="hint" hidden>tap the tree where you want your gift!</p>
-        <div>
-            <img id="treeImg" src="tree.svg" alt="christmas tree" width="400">
-        </div>
-        <button id="hangButton">leave me a gift!</button>
-        <button id="cancelButton" class="outline" hidden>cancel :[</button>
-    </body>
+<body>
+    <h1>Send me messages!</h1>
+    <p id="count">ornaments: 0</p>
+    <p id="hint" hidden>tap the tree where you want your ornament!</p>
+    <div id="tree">
+        <img id="treeImg" src="tree.svg" alt="christmas tree">
+    </div>
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>hang an ornament >:]</h2>
+
+            <p>pick an ornament:</p>
+            <div id="picker">
+                <label><input type="radio" name="ornament" value="ornament_1.svg" checked><img src="ornament_1.svg" alt="Ornament 1"></label>
+                <label><input type="radio" name="ornament" value="ornament_2.svg"><img src="ornament_2.svg" alt="Ornament 2"></label>
+                <label><input type="radio" name="ornament" value="ornament_3.svg"><img src="ornament_3.svg" alt="Ornament 3"></label>
+                <label><input type="radio" name="ornament" value="ornament_4.svg"><img src="ornament_4.svg" alt="Ornament 4"></label>
+            </div>
+
+            <label for="nameInput">your name</label>
+            <input id="nameInput" type="text" maxlength="30" required>
+
+            <label for="messageInput">your message</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+            <p class="note">everyone who visits this page can read your message :]</p>
+
+            <button type="submit">hang ornament on tree :D</button>
+            <button type="button" id="formCancel" class="outline">cancel</button>
+        </form>
+    </dialog>
+    <dialog id="readBox">
+        <img id="readOrnament" src="" alt="Ornament">
+        <p id="readMessage"></p>
+        <p id="readName"></p>
+        <button type="button" id="closeButton">close</button>
+    </dialog>
+    <button id="hangButton">leave me an ornament!</button>
+    <button id="cancelButton" class="outline" hidden>cancel :[</button>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
 </html>
